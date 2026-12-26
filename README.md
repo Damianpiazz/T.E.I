@@ -1,149 +1,95 @@
-# Tecnologías de la Explotación de la Información (T.E.I.)
+# 🧠 Tecnologías de la Explotación de la Información (T.E.I.)
 
-Implementación computacional y metodológica de modelos de Explotación de la Información, Minería de Datos, Aprendizaje Automático y Descubrimiento de Conocimiento (KDD) mediante notebooks de Jupyter. Cada notebook desarrolla la formulación matemática rigurosa, el diseño algorítmico de la resolución, la verificación numérica y computacional mediante Python, y la representación gráfica de las métricas de evaluación, estructuras jerárquicas, topologías de red y reglas de comportamiento descubiertas.
+**De la entropía de Shannon al PageRank: la cursada completa, implementada y verificada.**
 
-## Contenido por notebook
+Notebooks de Jupyter con la formulación matemática rigurosa, el diseño algorítmico, la verificación numérica y la resolución comentada de los modelos de Minería de Datos, Aprendizaje Automático y Descubrimiento de Conocimiento (KDD) — cada resultado reproducible con semilla fija y cada métrica evaluada sobre datos reales.
 
-| Notebook | Contenido |
-| :--- | :--- |
-| `01-tdidt.ipynb` | Inducción de árboles de decisión (TDIDT): algoritmos ID3 y C4.5, medidas de información (entropía de Shannon, ganancia y ratio de ganancia) y extracción de reglas |
-| `02-redes-bayesianas.ipynb` | Redes bayesianas discretas: formulación en grafos dirigidos acíclicos (DAG), estimación paramétrica de probabilidades condicionales (CPTs) e inferencia exacta por enumeración |
-| `03-som.ipynb` | Mapas autoorganizados de Kohonen (SOM): aprendizaje no supervisado, cuantización vectorial, preservación topológica, U-Matrix y mapas de activación |
-| `04-descubrimiento-reglas.ipynb` | Flujo integral de descubrimiento de conocimiento (KDD): agrupamiento no supervisado con SOM, inducción de reglas de pertenencia con TDIDT y ponderación probabilística con redes bayesianas |
-| `05-mineria-web.ipynb` | Minería Web (*Web Mining*): minería de contenido textual con TF-IDF, similitud coseno y agrupamiento K-Means, y minería de estructura de enlaces mediante PageRank y HITS |
+![Python](https://img.shields.io/badge/Python_3.14+-3776AB?logo=python&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-4D77CF?logo=numpy&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?logo=python&logoColor=white)
+![Jupyter](https://img.shields.io/badge/JupyterLab-F37626?logo=jupyter&logoColor=white)
 
-## Tabla de contenidos detallada
+---
 
-Cada fila indica el tema central del notebook y los subtemas tratados en su marco teórico, formulación analítica e implementación práctica.
+## 📖 Resumen de la teoría
 
-| Notebook | Tema | Subtemas |
-| :--- | :--- | :--- |
-| `01-tdidt.ipynb` | Inducción de árboles de decisión (TDIDT) | Entropía de Shannon e impureza de nodos; ganancia de información; información de partición (*Split Info*) y razón de ganancia (*Gain Ratio*); algoritmo ID3 recursivo; extensiones de C4.5 para sesgo de atributos multievaluados; supuestos y sesgo inductivo; complejidad computacional; extracción y formalización de reglas de decisión Si-Entonces; evaluación de exactitud y matriz de confusión sobre el conjunto meteorológico de tenis (`dataset_tenis.csv`) |
-| `02-redes-bayesianas.ipynb` | Modelos gráficos probabilísticos | Grafos dirigidos acíclicos (DAG) e independencia condicional; factorización de la distribución de probabilidad conjunta; regla de la cadena y regla del producto; teorema de Bayes y actualización de creencias; aprendizaje paramétrico mediante estimación por máxima verosimilitud (MLE) de CPTs; inferencia exacta por enumeración; análisis del impacto de evidencia observada; validación del modelo frente a frecuencias empíricas sobre el conjunto climático (`weather.csv`) |
-| `03-som.ipynb` | Redes neuronales autoorganizadas (SOM) | Arquitectura de retículo bidimensional; vector de pesos y distancia euclídea; neurona ganadora o BMU (*Best Matching Unit*); funciones de vecindad gaussiana y decaimiento temporal ($\sigma$ y $\eta$); regla de adaptación de pesos de Kohonen; normalización Min-Max; métricas de evaluación: error de cuantización (QE) y error topológico (TE); sensibilidad al suelo de vecindad (*floor*); visualizaciones: U-Matrix, matrices de hits y proyección PCA sobre conjuntos multiclase (`breast.txt` y `cars.xls`) |
-| `04-descubrimiento-reglas.ipynb` | Descubrimiento de conocimiento (KDD) | Integración metodológica no supervisada, supervisada y probabilística; saneamiento y tipificación de datos sociolaborales (`AdultosyJovenesDatosTrab.xls`); partición latente del hiperespacio con MiniSom (grilla 2×3); caracterización sociodemográfica de clústeres; entrenamiento de árbol TDIDT con codificación ordinal entera; extracción exhaustiva de reglas Si-Entonces legibles con conteo de soporte real y pureza; modelado gráfico bayesiano con regularización Dirichlet/BDeu mediante `pgmpy`; inferencia por eliminación de variables; cálculo de probabilidades a priori y posteriores de pertenencia a grupos; ganancia evidencial |
-| `05-mineria-web.ipynb` | Minería de Contenido y Estructura Web | Taxonomía de minería web; extracción del árbol DOM mediante *BeautifulSoup*; persistencia determinística del corpus (`web_mining_corpus.json`); cálculo de riqueza léxica (TTR); vectorización TF-IDF con n-gramas; matriz de similitud coseno; agrupamiento semántico no supervisado K-Means; proyección 2D por PCA; modelado del grafo dirigido $G=(V, E)$; formulación analítica de PageRank (iteración de potencias con amortiguamiento $d=0.85$); algoritmo HITS (autoridades y concentradores); contraste cuantitativo y representación topológica del grafo web |
+Toda la cursada sigue un mismo hilo: **estructurar datos, discovered estructura, decidir con incertidumbre y extraer conocimiento navegable.**
 
-## Requisitos previos
+1. **Inducción de árboles de decisión (01-tdidt)** — todo arranca midiendo información: entropía de Shannon, ganancia y gain ratio, y el algoritmo ID3 recursivo (con sus extensiones de C4.5) sobre el dataset del tenis. Cada árbol termina destilado en reglas SI–ENTONCES legibles y evaluado con exactitud de resustitución vs. leave-one-out.
+2. **Redes bayesianas (02-redes-bayesianas)** — cuando la incertidumbre tiene estructura: grafos DAG, factorización de la distribución conjunta, estimación de CPTs por máxima verosimilitud e inferencia exacta por enumeración, validada contra las frecuencias empíricas del dominio climático.
+3. **Mapas autoorganizados de Kohonen (03-som)** — aprendizaje no supervisado con preservación topológica: la neurona ganadora (BMU), la vecindad gaussiana con decaimiento temporal, y las métricas que dicen si el mapa aprendió de verdad: error de cuantización (QE) y error topológico (TE), con U-Matrix y mapas de activación sobre `breast` y `cars`.
+4. **Descubrimiento de conocimiento, el flujo integral (04-descubrimiento-reglas)** — la síntesis de la cursada: los tres modelos anteriores working together sobre datos sociolaborales reales. El SOM descubre grupos latentes, el TDIDT los traduce a reglas con soporte y pureza, y la red bayesiana pondera cada regla con probabilities a priori y posteriores.
+5. **Minería web (05-mineria-web)** — el conocimiento sale del mundo: minería de **contenido** con extracción DOM, TF-IDF, similitud coseno y K-Means; y minería de **estructura** con el grafo dirigido de enlaces, PageRank (iteración de potencias, $d=0.85$) y HITS, contrastando prestigio estructural contra volumen textual.
 
-Python 3.14 o superior, disponible en el PATH del sistema. Un intérprete de comandos. Las instrucciones siguientes se indican para PowerShell; en sistemas POSIX los nombres de los ejecutables carecen del sufijo `.ps1` y las rutas emplean `/` como separador.
+La regla de oro del repositorio: **ningún modelo se da por bueno sin verificación numérica** — métricas calculadas a mano y confirmadas contra las librerías de referencia (PageRank propio vs. `networkx`), sobreajuste medido honestamente (resustitución vs. leave-one-out) y sensibilidad de cada parámetro discutido con experimentos propios.
 
-## Configuración del entorno virtual
+---
 
-El proyecto se aísla en un entorno virtual propio de modo que las dependencias no se propagan al intérprete del sistema. Desde la raíz del repositorio:
+## ✨ ¿Qué hay acá?
+
+Cinco notebooks que se leen en orden. Cada uno trae **marco teórico completo, alcance y aplicabilidad, formulación matemática, implementación desde cero, análisis de resultados y conclusiones de ingeniería.**
+
+### 🌳 Track Modelos clásicos
+
+| Notebook | Tema |
+|---|---|
+| `01-tdidt.ipynb` | 🌳 Inducción de árboles de decisión: ID3, C4.5, entropía, ganancia y reglas de clasificación |
+| `02-redes-bayesianas.ipynb` | 🕸️ Redes bayesianas discretas: DAG, CPTs por MLE e inferencia exacta por enumeración |
+| `03-som.ipynb` | 🗺️ Mapas autoorganizados de Kohonen: cuantización, topología, U-Matrix y QE/TE |
+
+### 🔗 Track Integración y Web
+
+| Notebook | Tema |
+|---|---|
+| `04-descubrimiento-reglas.ipynb` | 🧩 Flujo KDD integral: SOM + TDIDT + redes bayesianas sobre datos sociolaborales |
+| `05-mineria-web.ipynb` | 🌐 Minería web: contenido (TF-IDF, K-Means) y estructura (PageRank, HITS) |
+
+---
+
+## 🔬 Cómo está construido cada notebook
+
+1. **Alcance y aplicabilidad** — cuándo conviene (y cuándo no) usar el modelo, y qué información entrega.
+2. **Marco teórico** — la definición, las fórmulas y los supuestos de cada técnica, con su análisis de complejidad computacional.
+3. **Implementación** — el algoritmo implementado desde cero o con la librería de referencia, sobre conjuntos de datos reales (`data/`).
+4. **Evaluación numérica** — exactitud, QE/TE, validación contra frecuencias empíricas, contraste contra implementaciones de librería y estudio de sensibilidad de parámetros.
+5. **Figuras** — árboles, U-Matrix, mapas de activación, grafos de enlaces y proyecciones, todas generadas en las propias celdas.
+
+---
+
+## 🚀 Puesta en marcha
+
+Requisitos: **Python 3.14+** en el PATH del sistema.
 
 ```powershell
-# 1. Crear el entorno virtual en .venv
+# 1. Crear y activar el entorno virtual
 python -m venv .venv
+.\.venv\Scripts\Activate.ps1          # Windows (PowerShell)
+# source .venv/bin/activate           # Linux / macOS
 
-# 2. Activar el entorno
-.\.venv\Scripts\Activate.ps1
-
-# 3. Actualizar el gestor de paquetes
+# 2. Instalar dependencias
 python -m pip install --upgrade pip
-```
-
-Si el intérprete bloquea la ejecución de scripts en Windows, se levanta la restricción para la sesión en curso antes de activar el entorno:
-
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-```
-
-## Instalación de dependencias
-
-Con el entorno activo, las dependencias declaradas en `requirements.txt` se instalan con:
-
-```powershell
 python -m pip install -r requirements.txt
-```
 
-El manifiesto fija las versiones con las que se verificó la ejecución completa de los cinco notebooks:
-
-| Grupo | Paquetes |
-| :--- | :--- |
-| Bibliotecas de computación científica, aprendizaje automático y minería de datos | `numpy 2.5.4`, `scipy 1.18.1`, `pandas 3.1.0`, `scikit-learn 1.9.1`, `minisom 2.3.6`, `pgmpy 1.1.2`, `networkx 3.7`, `python-calamine 0.9.0` |
-| Minería web y recolección automatizada | `requests 2.34.2`, `beautifulsoup4 4.15.0` |
-| Bibliotecas de visualización | `matplotlib 3.11.2`, `seaborn 0.13.2` |
-| Ejecución de notebooks | `ipykernel 7.4.0`, `jupyterlab 4.6.5`, `nbconvert 7.17.2` |
-
-La correspondencia entre notebook y dependencias es la siguiente:
-
-| Notebook | Dependencias |
-| :--- | :--- |
-| `01-tdidt.ipynb` | `pandas`, `matplotlib` |
-| `02-redes-bayesianas.ipynb` | `numpy`, `pandas`, `matplotlib`, `networkx` |
-| `03-som.ipynb` | `numpy`, `pandas`, `matplotlib`, `python-calamine` |
-| `04-descubrimiento-reglas.ipynb` | `numpy`, `pandas`, `matplotlib`, `seaborn`, `networkx`, `scikit-learn`, `minisom`, `pgmpy`, `python-calamine` |
-| `05-mineria-web.ipynb` | `requests`, `beautifulsoup4`, `numpy`, `pandas`, `matplotlib`, `seaborn`, `networkx`, `scikit-learn` |
-
-Los módulos estándar como `math`, `collections`, `itertools`, `re`, `unicodedata` y `warnings` se distribuyen directamente con el intérprete de Python y no requieren instalación independiente. El motor `python-calamine` se utiliza para la lectura eficiente de archivos de hoja de cálculo en formato Excel (`.xls`), evitando dependencias heredadas incompatibles.
-
-Para regenerar el entorno desde cero en otra máquina, basta con repetir los pasos anteriores: la creación del entorno virtual y la instalación del manifiesto reproducen fielmente el estado verificado.
-
-## Ejecución de los notebooks
-
-### Interfaz interactiva
-
-```powershell
+# 3. Abrir JupyterLab y ejecutar cualquier notebook (Run All)
 python -m jupyter lab
 ```
 
-El servidor abre el árbol de directorios en el navegador. Se selecciona el kernel Python 3 (asociado al entorno virtual) y se ejecutan las celdas en orden mediante *Run All*. Los notebooks están entregados con las salidas ya almacenadas, de modo que las tablas, métricas y figuras son visibles sin necesidad de reejecutarlos.
-
-### Ejecución por lotes
-
-Para reejecutar un notebook de punta a punta y escribir las salidas en el propio archivo, sin pasar por la interfaz gráfica:
+Para reejecutar un notebook completo y actualizar sus salidas almacenadas:
 
 ```powershell
 python -m jupyter nbconvert --to notebook --execute --inplace 01-tdidt.ipynb
-python -m jupyter nbconvert --to notebook --execute --inplace 02-redes-bayesianas.ipynb
-python -m jupyter nbconvert --to notebook --execute --inplace 03-som.ipynb
-python -m jupyter nbconvert --to notebook --execute --inplace 04-descubrimiento-reglas.ipynb
-python -m jupyter nbconvert --to notebook --execute --inplace 05-mineria-web.ipynb
 ```
 
-El tiempo límite de ejecución por celda se controla con el parámetro `--ExecutePreprocessor.timeout`, expresado en segundos.
+Cada notebook es autocontenido y su ejecución secuencial reproduce todas las tablas y figuras. Los notebooks se entregan **con las salidas ya almacenadas**, así que todo es visible sin reejecutar nada.
 
-### Verificación del kernel
+---
 
-Para comprobar que Jupyter apunta al entorno correcto:
+## 📌 Convenciones
 
-```powershell
-python -m jupyter kernelspec list
-```
-
-Si el entorno virtual no figura entre los kernels disponibles, se registra con:
-
-```powershell
-python -m ipykernel install --user --name python3 --display-name "Python 3"
-```
-
-## Estructura del repositorio
-
-```
-.
-├── 01-tdidt.ipynb                  # Inducción de árboles de decisión (ID3 y C4.5)
-├── 02-redes-bayesianas.ipynb        # Modelado e inferencia exacta en redes bayesianas
-├── 03-som.ipynb                    # Mapas autoorganizados de Kohonen (SOM)
-├── 04-descubrimiento-reglas.ipynb  # Flujo integral de descubrimiento de reglas (SOM + TDIDT + Bayes)
-├── 05-mineria-web.ipynb            # Minería de contenido (TF-IDF) y estructura web (PageRank y HITS)
-├── data/                           # Conjuntos de datos de entrenamiento y evaluación
-│   ├── AdultosyJovenesDatosTrab.xls # Datos sociolaborales para descubrimiento de reglas
-│   ├── breast.txt                  # Registros clínicos para agrupamiento con SOM
-│   ├── cars.xls                    # Especificaciones automotrices multiclase
-│   ├── dataset_tenis.csv           # Atributos meteorológicos para clasificación TDIDT
-│   ├── Parcial_Damian_Piazza.tdm   # Esquema de minería de datos y metadatos
-│   ├── weather.csv                 # Red bayesiana discreta del dominio climático
-│   └── web_mining_corpus.json      # Corpus web estructurado de Wikipedia (10 artículos y red de enlaces)
-├── requirements.txt                # Dependencias fijadas del entorno
-├── .gitignore                      # Reglas de exclusión de versionamiento
-└── README.md                       # Este documento
-```
-
-## Notas sobre reproducibilidad
-
-- **Aritmética y precisión**: Todos los cálculos de medidas de información (entropía, ganancia), similitud coseno y vectores de probabilidad estacionaria de PageRank se computan bajo aritmética de doble precisión IEEE 754.
-- **Determinismo estocástico**: Los algoritmos con componentes estocásticas (inicialización de retículos SOM, partición K-Means, proyecciones de grafos) fijan de manera explícita la semilla pseudoaleatoria (`SEMILLA = 42`), garantizando reproducibilidad determinística.
-- **Respaldo local y conectividad**: En `05-mineria-web.ipynb`, la rutina de web scraping cuenta con un respaldo serializado (`data/web_mining_corpus.json`), permitiendo la reejecución completa y sin fallas incluso en ausencia de conexión a Internet.
-- **Generación autónoma**: Todas las tablas analíticas, dendrogramas/árboles y figuras gráficas se generan íntegramente a partir de celdas de código ejecutables sin depender de artefactos binarios externos.
-- **Persistencia de versiones**: Las dependencias del entorno se encuentran fijadas en `requirements.txt`. El uso de estas versiones previene divergencias en cálculos numéricos o interfaces de librerías especializadas (como `pgmpy`, `scikit-learn` o `networkx`).
+- **Verificación numérica**: ninguna métrica se da por buena sin contrastarla — cálculos manuales confirmados contra implementaciones de referencia y validación contra frecuencias empíricas.
+- **Reproducibilidad**: dependencias fijadas por versión en `requirements.txt` (`numpy==2.5.4`, `pandas==3.1.0`, `scikit-learn==1.9.1`, `minisom==2.3.6`, `pgmpy==1.1.2`, `networkx==3.7`, …); los componentes estocásticos fijan semilla (`SEMILLA = 42`).
+- **Honestidad estadística**: el sobreajuste se mide, no se esconde (brecha resustitución vs. leave-one-out); los límites de cada técnica se discuten explícitamente con experimentos de sensibilidad.
+- **Supuestos explícitos**: cada modelo declara sus supuestos (iid, dimensionalidad, completitud de datos) y cuándo deja de cumplirlos.
+- **Datos reales y local-first**: los conjuntos viven en `data/`, y el scraping de `05-mineria-web.ipynb` tiene respaldo serializado para ejecutarse sin conexión.
+- **Referencias**: Mitchell y Han et al. para TDIDT y minería de datos; Pearl para redes bayesianas; Kohonen para SOM; Montgomery para la verificación de resultados.
